@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>محول العملات</title>
+    <style>
+        body {
+            font-family: "Cairo", sans-serif;
+            background: linear-gradient(120deg, #0d0d0d, #004aad);
+            color: white;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        h1 { margin-bottom: 20px; }
+        .converter { display: flex; flex-direction: column; gap: 10px; }
+        input, select, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+        button {
+            background-color: #00bcd4;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background-color: #008c9e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💱 محوّل العملات</h1>
+        <div class="converter">
+            <input type="number" id="amount" placeholder="أدخل المبلغ">
+            <select id="fromCurrency"></select>
+            <select id="toCurrency"></select>
+            <button id="convertBtn">تحويل</button>
+        </div>
+        <div id="result" style="margin-top:15px;"></div>
+    </div>
+
+    <script>
+        // تأكد أن كل العناصر جاهزة
+        window.addEventListener("DOMContentLoaded", function() {
+            var fromCurrency = document.getElementById("fromCurrency");
+            var toCurrency = document.getElementById("toCurrency");
+            var result = document.getElementById("result");
+            var convertBtn = document.getElementById("convertBtn");
+
+            var currencies = ["USD", "SAR", "EUR", "EGP", "GBP", "JPY", "AED"];
+            var rates = { "USD":1, "SAR":3.75, "EUR":0.92, "EGP":30.90, "GBP":0.81, "JPY":140.50, "AED":3.67 };
+
+            // ملء القوائم
+            for (var i=0; i<currencies.length; i++) {
+                var cur = currencies[i];
+                var option1 = document.createElement("option");
+                var option2 = document.createElement("option");
+                option1.value = option2.value = cur;
+                option1.text = option2.text = cur;
+                fromCurrency.add(option1);
+                toCurrency.add(option2);
+            }
+
+            fromCurrency.value = "USD";
+            toCurrency.value = "SAR";
+
+            // حدث الزر
+            convertBtn.onclick = function() {
+                var amount = parseFloat(document.getElementById("amount").value);
+                if(!amount) {
+                    alert("من فضلك أدخل المبلغ.");
+                    return;
+                }
+                var fromRate = rates[fromCurrency.value];
+                var toRate = rates[toCurrency.value];
+                var converted = ((amount / fromRate) * toRate).toFixed(2);
+
+                result.innerHTML = amount + " " + fromCurrency.value + " = " + converted + " " + toCurrency.value;
+            };
+        });
+    </script>
+</body>
+</html>
